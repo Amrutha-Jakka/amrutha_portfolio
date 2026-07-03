@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amrutha Jakka — CSE Student Portfolio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --bg: #0a0e17;
+    --bg-soft: #0f1524;
+    --surface: #131a2b;
+    --surface-2: #1a2338;
+    --border: #232d45;
+    --text: #e7edf7;
+    --muted: #8592ac;
+    --cyan: #33e6ff;
+    --violet: #b26bff;
+    --cyan-dim: rgba(51,230,255,0.12);
+    --violet-dim: rgba(178,107,255,0.12);
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height:1.6;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* circuit background */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(51,230,255,0.06), transparent 35%),
+      radial-gradient(circle at 85% 75%, rgba(178,107,255,0.07), transparent 40%),
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+    opacity:0.35;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .wrap{position:relative; z-index:1; max-width:980px; margin:0 auto; padding:0 28px;}
+
+  ::selection{background:var(--cyan); color:#04141a;}
+
+  a{color:inherit;}
+
+  /* nav */
+  header{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter: blur(14px);
+    background: rgba(10,14,23,0.7);
+    border-bottom:1px solid var(--border);
+  }
+  nav{
+    max-width:980px; margin:0 auto; padding:18px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{
+    font-family:var(--font-mono); font-size:15px; font-weight:600;
+    color:var(--cyan); letter-spacing:0.5px;
+  }
+  .logo span{color:var(--muted);}
+  .navlinks{display:flex; gap:28px; font-family:var(--font-mono); font-size:13px;}
+  .navlinks a{
+    color:var(--muted); text-decoration:none; transition:color .2s;
+    position:relative;
+  }
+  .navlinks a:hover, .navlinks a:focus-visible{color:var(--text);}
+  .navlinks a::before{content:"./";color:var(--violet); opacity:0.7;}
+
+  /* hero */
+  .hero{
+    padding:110px 0 90px;
+    display:grid; gap:20px;
+  }
+  .eyebrow{
+    font-family:var(--font-mono); font-size:13px; color:var(--cyan);
+    display:flex; align-items:center; gap:10px; letter-spacing:0.5px;
+  }
+  .eyebrow .dot{
+    width:8px; height:8px; border-radius:50%; background:var(--cyan);
+    box-shadow:0 0 10px var(--cyan);
+    animation:pulse 1.6s infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.3;}}
+
+  h1{
+    font-family:var(--font-display);
+    font-size: clamp(38px, 6vw, 64px);
+    font-weight:700;
+    line-height:1.05;
+    letter-spacing:-1px;
+  }
+  h1 .accent{
+    background:linear-gradient(100deg, var(--cyan), var(--violet));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  .terminal{
+    margin-top:8px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:10px;
+    max-width:640px;
+    overflow:hidden;
+    box-shadow:0 20px 60px -20px rgba(51,230,255,0.08);
+  }
+  .terminal-bar{
+    display:flex; gap:7px; align-items:center;
+    padding:10px 14px; background:var(--surface-2);
+    border-bottom:1px solid var(--border);
+  }
+  .terminal-bar span{width:10px; height:10px; border-radius:50%;}
+  .terminal-bar span:nth-child(1){background:#ff5f56;}
+  .terminal-bar span:nth-child(2){background:#ffbd2e;}
+  .terminal-bar span:nth-child(3){background:#27c93f;}
+  .terminal-body{
+    padding:18px 20px; font-family:var(--font-mono); font-size:14px; color:var(--muted);
+  }
+  .terminal-body .line{margin-bottom:6px;}
+  .terminal-body .prompt{color:var(--violet);}
+  .terminal-body .val{color:var(--text);}
+  .cursor{
+    display:inline-block; width:8px; height:15px; background:var(--cyan);
+    margin-left:2px; vertical-align:middle;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  .hero-cta{display:flex; gap:14px; margin-top:10px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--font-mono); font-size:13px; padding:12px 22px;
+    border-radius:8px; text-decoration:none; font-weight:500;
+    transition: transform .2s, box-shadow .2s;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary{
+    background:linear-gradient(100deg, var(--cyan), var(--violet));
+    color:#04101a; font-weight:600;
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 30px -8px rgba(51,230,255,0.4);}
+  .btn-ghost{
+    border:1px solid var(--border); color:var(--text); background:var(--surface);
+  }
+  .btn-ghost:hover{border-color:var(--cyan); color:var(--cyan);}
+
+  /* section shared */
+  section{padding:70px 0; border-top:1px solid var(--border); position:relative;}
+  .section-head{display:flex; align-items:baseline; gap:14px; margin-bottom:36px;}
+  .section-num{font-family:var(--font-mono); color:var(--violet); font-size:14px;}
+  .section-title{font-family:var(--font-display); font-size:28px; font-weight:600;}
+
+  /* about */
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start;}
+  .about-text p{color:var(--muted); font-size:16px; margin-bottom:14px;}
+  .about-text strong{color:var(--text); font-weight:600;}
+  .stat-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:12px;
+    padding:22px; display:flex; flex-direction:column; gap:4px;
+  }
+  .stat-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .stat-num{font-family:var(--font-display); font-size:26px; font-weight:700; color:var(--cyan);}
+  .stat-label{font-family:var(--font-mono); font-size:12px; color:var(--muted);}
+
+  /* skills */
+  .skills-category{margin-bottom:28px;}
+  .skills-category h3{
+    font-family:var(--font-mono); font-size:13px; color:var(--muted);
+    text-transform:uppercase; letter-spacing:1px; margin-bottom:14px;
+  }
+  .chip-row{display:flex; flex-wrap:wrap; gap:10px;}
+  .chip{
+    font-family:var(--font-mono); font-size:13px; padding:9px 16px;
+    background:var(--surface); border:1px solid var(--border); border-radius:7px;
+    color:var(--text); transition: border-color .2s, transform .2s;
+    cursor:default;
+  }
+  .chip:hover{border-color:var(--cyan); transform:translateY(-2px); color:var(--cyan);}
+
+  /* learning / building section (replaces empty projects) */
+  .learn-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+  .learn-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:12px;
+    padding:24px; position:relative; overflow:hidden;
+  }
+  .learn-card::before{
+    content:"";
+    position:absolute; top:0; left:0; width:100%; height:3px;
+    background:linear-gradient(90deg, var(--cyan), var(--violet));
+  }
+  .learn-card .icon{font-size:22px; margin-bottom:12px; display:block;}
+  .learn-card h4{font-family:var(--font-display); font-size:16px; margin-bottom:8px;}
+  .learn-card p{color:var(--muted); font-size:13.5px;}
+
+  /* education */
+  .timeline{position:relative; padding-left:28px;}
+  .timeline::before{
+    content:""; position:absolute; left:5px; top:6px; bottom:6px; width:2px;
+    background:linear-gradient(var(--cyan), var(--violet));
+  }
+  .tl-item{position:relative; padding-bottom:26px;}
+  .tl-item::before{
+    content:""; position:absolute; left:-28px; top:4px; width:12px; height:12px;
+    border-radius:50%; background:var(--bg); border:2px solid var(--cyan);
+  }
+  .tl-item h4{font-family:var(--font-display); font-size:17px; margin-bottom:4px;}
+  .tl-item .tl-meta{font-family:var(--font-mono); font-size:12.5px; color:var(--cyan); margin-bottom:6px;}
+  .tl-item p{color:var(--muted); font-size:14px;}
+
+  /* contact */
+  .contact-card{
+    background:linear-gradient(135deg, var(--surface), var(--surface-2));
+    border:1px solid var(--border); border-radius:16px;
+    padding:44px; text-align:center;
+    position:relative; overflow:hidden;
+  }
+  .contact-card::after{
+    content:"";
+    position:absolute; width:300px; height:300px; border-radius:50%;
+    background:radial-gradient(circle, var(--cyan-dim), transparent 70%);
+    top:-100px; right:-100px;
+  }
+  .contact-card h2{font-family:var(--font-display); font-size:30px; margin-bottom:10px;}
+  .contact-card p{color:var(--muted); margin-bottom:26px;}
+  .contact-actions{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; position:relative; z-index:1;}
+
+  footer{
+    text-align:center; padding:34px 0; color:var(--muted);
+    font-family:var(--font-mono); font-size:12.5px; border-top:1px solid var(--border);
+  }
+  footer .accent{color:var(--violet);}
+
+  @media(max-width:760px){
+    .about-grid{grid-template-columns:1fr;}
+    .learn-grid{grid-template-columns:1fr;}
+    .navlinks{display:none;}
+    .hero{padding:80px 0 60px;}
+  }
+
+  a:focus-visible, button:focus-visible{outline:2px solid var(--cyan); outline-offset:3px;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">amrutha<span>.dev</span></div>
+    <div class="navlinks">
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#learning">learning</a>
+      <a href="#education">education</a>
+      <a href="#contact">contact</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" id="top" style="border-top:none;">
+    <div class="eyebrow"><span class="dot"></span>OPEN TO OPPORTUNITIES</div>
+    <h1>Hi, I'm Amrutha —<br>a <span class="accent">CSE Diploma</span> student.</h1>
+    <div class="terminal">
+      <div class="terminal-bar"><span></span><span></span><span></span></div>
+      <div class="terminal-body">
+        <div class="line"><span class="prompt">$</span> whoami</div>
+        <div class="line val">Amrutha Jakka — 3rd Year, Computer Science Engineering</div>
+        <div class="line"><span class="prompt">$</span> status</div>
+        <div class="line val">Learning to code, build, and solve problems one day at a time<span class="cursor"></span></div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#contact">Get in touch</a>
+      <a class="btn btn-ghost" href="#skills">View skills</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-head"><span class="section-num">01</span><span class="section-title">About Me</span></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm <strong>Amrutha Jakka</strong>, a 3rd year Diploma student in Computer Science Engineering at <strong>A.A.N.M & V.V.R.S.R. Polytechnic</strong>.</p>
+        <p>Like every diploma CSE student, my journey is about building a strong foundation — understanding how computers actually work, writing my first lines of code, and slowly turning theory from the classroom into real, working logic.</p>
+        <p>I'm curious about how software is built end-to-end, and I enjoy the process of learning new languages, tools, and concepts. I'm currently focused on strengthening my fundamentals in programming, databases, and web development, and getting ready to apply them to real projects.</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-num">3rd</div><div class="stat-label">YEAR OF DIPLOMA</div></div>
+        <div class="stat-card"><div class="stat-num">CSE</div><div class="stat-label">BRANCH</div></div>
+        <div class="stat-card"><div class="stat-num">4+</div><div class="stat-label">CORE SKILLS LEARNING</div></div>
+        <div class="stat-card"><div class="stat-num">∞</div><div class="stat-label">CURIOSITY LEVEL</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-head"><span class="section-num">02</span><span class="section-title">Skills</span></div>
+
+    <div class="skills-category">
+      <h3>// Programming Languages</h3>
+      <div class="chip-row">
+        <div class="chip">C</div>
+        <div class="chip">Java</div>
+        <div class="chip">Python</div>
+      </div>
+    </div>
+
+    <div class="skills-category">
+      <h3>// Web Development</h3>
+      <div class="chip-row">
+        <div class="chip">HTML5</div>
+        <div class="chip">CSS3</div>
+        <div class="chip">JavaScript</div>
+      </div>
+    </div>
+
+    <div class="skills-category">
+      <h3>// Database</h3>
+      <div class="chip-row">
+        <div class="chip">MySQL</div>
+      </div>
+    </div>
+
+    <div class="skills-category">
+      <h3>// Tools & Others</h3>
+      <div class="chip-row">
+        <div class="chip">MS Office</div>
+        <div class="chip">Problem Solving</div>
+        <div class="chip">Basic Data Structures</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="learning">
+    <div class="section-head"><span class="section-num">03</span><span class="section-title">Currently Building & Learning</span></div>
+    <div class="learn-grid">
+      <div class="learn-card">
+        <span class="icon">🧠</span>
+        <h4>Strengthening Fundamentals</h4>
+        <p>Working through core programming concepts and data structures to build a solid problem-solving base.</p>
+      </div>
+      <div class="learn-card">
+        <span class="icon">💻</span>
+        <h4>Web Development</h4>
+        <p>Practicing HTML, CSS, and JavaScript to design and build clean, functional web pages.</p>
+      </div>
+      <div class="learn-card">
+        <span class="icon">🚀</span>
+        <h4>First Projects — Coming Soon</h4>
+        <p>Gearing up to turn what I'm learning into real, hands-on projects. This space will grow with my journey.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="section-head"><span class="section-num">04</span><span class="section-title">Education</span></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <h4>Diploma in Computer Science Engineering</h4>
+        <div class="tl-meta">A.A.N.M & V.V.R.S.R. Polytechnic · 3rd Year (Ongoing)</div>
+        <p>Pursuing a diploma with a focus on programming fundamentals, web technologies, and database concepts, building the groundwork for a career in software.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-card">
+      <h2>Let's connect</h2>
+      <p>Open to internships, entry-level opportunities, and anyone who wants to talk tech.</p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="mailto:amruthajakka999@gmail.com">✉ amruthajakka999@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Built with <span class="accent">&lt;/&gt;</span> by Amrutha Jakka — © 2026</div>
+</footer>
+
+</body>
+</html>
